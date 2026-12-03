@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("student") // "student" | "admin"
+  createdAt    DateTime @default(now())
+  profile      Profile?
+}
+
+model Profile {
+  id                     String    @id @default(cuid())
+  userId                 String    @unique
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug                   String    @unique
+  name                   String
+  school                 String    @default("")
+  grade                  String    @default("")
+  location               String    @default("")
+  headline               String    @default("")
+  bio                    String    @default("")
+  skills                 String    @default("[]") // JSON string[]
+  subjects               String    @default("[]") // JSON string[]
+  links                  String    @default("{}") // JSON { github?, linkedin?, website?, scholar? }
+  rawResumeText          String    @default("")
+  resumeFileName         String    @default("")
+  consentPublic          Boolean   @default(false)
+  hideSchool             Boolean   @default(false)
+  hideGrade              Boolean   @default(false)
+  hideEmail              Boolean   @default(true)
+  isBuildemicsResearcher Boolean   @default(false)
+  mentorNote             String    @default("")
+  aiGeneratedAt          DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  projects               Project[]
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  category    String   @default("Project") // "Research" | "Project" | "Publication" | "Open Source"
+  url         String   @default("")
+  tags        String   @default("[]") // JSON string[]
+  highlight   String   @default("")
+  createdAt   DateTime @default(now())
+}
