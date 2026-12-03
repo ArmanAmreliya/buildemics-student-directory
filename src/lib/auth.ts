@@ -24,6 +24,7 @@ export function verifyPassword(password: string, stored: string): boolean {
 interface SessionPayload {
   userId: string;
   email: string;
+  name?: string;
   role: string;
   exp: number;
 }
@@ -67,10 +68,41 @@ export async function getSessionUser() {
   const payload = verifySessionToken(token);
   if (!payload) return null;
 
-  const user = await prisma.user.findUnique({
+  let user = await prisma.user.findUnique({
     where: { id: payload.userId },
     select: { id: true, email: true, name: true, role: true },
   });
+
+  // Fallback by email or auto-provision in serverless /tmp SQLite if Lambda instance changed
+  if (!user && payload.email) {
+    user = await prisma.user.findUnique({
+      where: { email: payload.email },
+      select: { id: true, email: true, name: true, role: true },
+    });
+  }
+
+  if (!user && payload.email) {
+    try {
+      user = await prisma.user.create({
+        data: {
+          id: payload.userId,
+          email: payload.email,
+          name: payload.name || payload.email.split("@")[0],
+          passwordHash: hashPassword(crypto.randomBytes(16).toString("hex")),
+          role: payload.role || "student",
+        },
+        select: { id: true, email: true, name: true, role: true },
+      });
+    } catch {
+      return {
+        id: payload.userId,
+        email: payload.email,
+        name: payload.name || payload.email.split("@")[0],
+        role: payload.role || "student",
+      };
+    }
+  }
+
   return user;
 }
 

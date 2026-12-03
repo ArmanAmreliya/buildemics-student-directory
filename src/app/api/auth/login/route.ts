@@ -36,6 +36,7 @@ export async function POST(req: Request) {
     const token = createSessionToken({
       userId: user.id,
       email: user.email,
+      name: user.name,
       role: user.role,
     });
 
@@ -46,6 +47,7 @@ export async function POST(req: Request) {
     res.cookies.set(getSessionCookieName(), token, {
       httpOnly: true,
       sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });

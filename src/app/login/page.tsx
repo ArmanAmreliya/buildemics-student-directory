@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Lock, Mail, ShieldCheck, Sparkles, User } from "lucide-react";
 import { FlowingThreads } from "@/components/FlowingThreads";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -33,11 +31,10 @@ export default function LoginPage() {
         return;
       }
       if (data.user?.role === "admin") {
-        router.push("/admin");
+        window.location.assign("/admin");
       } else {
-        router.push("/dashboard");
+        window.location.assign("/dashboard");
       }
-      router.refresh();
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);
