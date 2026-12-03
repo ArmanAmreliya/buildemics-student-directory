@@ -24,7 +24,9 @@ export default async function HomePage() {
 
   const profiles = rows.map(toPublicProfile);
   const researchers = profiles.filter((p) => p.isBuildemicsResearcher);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://buildemics-student-directory-rho.vercel.app";
 
   const jsonLd = {
     "@context": "https://schema.org",

@@ -41,7 +41,9 @@ export async function generateMetadata({
     return { title: "Profile Not Found" };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://buildemics-student-directory-rho.vercel.app";
   const canonical = `${siteUrl}/students/${profile.slug}`;
   const description = `${profile.headline}${profile.skills.length ? ` · Skills: ${profile.skills.slice(0, 5).join(", ")}` : ""}`;
 
@@ -75,7 +77,9 @@ export default async function StudentProfilePage({
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://buildemics-student-directory-rho.vercel.app";
   const profileUrl = `${siteUrl}/students/${profile.slug}`;
 
   const sameAs = [

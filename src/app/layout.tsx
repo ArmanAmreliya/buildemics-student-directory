@@ -2,21 +2,60 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AppChrome } from "@/components/AppChrome";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://buildemics-student-directory-rho.vercel.app";
+
 export const metadata: Metadata = {
   title: {
-    default: "Buildemics | Student Public Directory & Research Showcase",
-    template: "%s | Buildemics",
+    default: "Buildemics Student Public Directory | Young Researchers & Builders",
+    template: "%s | Buildemics Student Directory",
   },
   description:
-    "Discover school students paired with PhD mentors at Buildemics. Explore AI-structured research profiles, projects, and skills in an LLM-indexable public directory.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-  ),
+    "Discover school students paired with PhD mentors at Buildemics. Explore AI-structured student research profiles, projects, and skills in an LLM-indexable public directory.",
+  applicationName: "Buildemics Student Directory",
+  keywords: [
+    "Buildemics",
+    "student research directory",
+    "high school research",
+    "PhD mentorship",
+    "student projects",
+    "STEM researchers",
+    "AI portfolio",
+    "LLM-indexable directory",
+  ],
+  authors: [{ name: "Buildemics", url: "https://www.buildemics.com" }],
+  creator: "Buildemics",
+  publisher: "Buildemics",
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Buildemics | Student Public Directory",
+    title: "Buildemics Student Public Directory",
     description:
-      "Explore student researchers, projects, and skills in the Buildemics public directory.",
+      "Explore student researchers, projects, and skills mentored by PhDs at Buildemics.",
+    url: siteUrl,
+    siteName: "Buildemics Student Directory",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Buildemics Student Public Directory",
+    description:
+      "Explore student researchers, projects, and skills mentored by PhDs at Buildemics.",
   },
 };
 
