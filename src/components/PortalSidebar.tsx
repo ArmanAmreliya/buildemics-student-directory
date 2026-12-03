@@ -11,7 +11,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BuildemicsLogo } from "./BuildemicsLogo";
 
 interface PortalSidebarProps {
@@ -32,6 +32,21 @@ export function PortalSidebar({
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [liveSlug, setLiveSlug] = useState<string | null>(publicSlug ?? null);
+
+  useEffect(() => {
+    setLiveSlug(publicSlug ?? null);
+  }, [publicSlug]);
+
+  useEffect(() => {
+    function onConsentChanged(e: Event) {
+      const detail = (e as CustomEvent<{ slug: string | null }>).detail;
+      setLiveSlug(detail?.slug ?? null);
+    }
+    window.addEventListener("buildemics:consent-changed", onConsentChanged);
+    return () =>
+      window.removeEventListener("buildemics:consent-changed", onConsentChanged);
+  }, []);
 
   const initials = userName
     .trim()
@@ -60,13 +75,13 @@ export function PortalSidebar({
       icon: User,
       active: pathname === "/dashboard",
     },
-    ...(publicSlug
+    ...(liveSlug
       ? [
           {
             label: "My Public Card",
-            href: `/students/${publicSlug}`,
+            href: `/students/${liveSlug}`,
             icon: ExternalLink,
-            active: pathname === `/students/${publicSlug}`,
+            active: pathname === `/students/${liveSlug}`,
           },
         ]
       : []),

@@ -14,6 +14,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { getSessionUser } from "@/lib/auth";
 import { toPublicProfile } from "@/lib/profile-mapper";
 import { ensureSeeded } from "@/lib/seed-helper";
 import { ShareButton } from "@/components/ShareButton";
@@ -24,10 +25,17 @@ export const dynamic = "force-dynamic";
 async function getPublicProfileBySlug(slug: string) {
   await ensureSeeded();
   const row = await prisma.profile.findFirst({
-    where: { slug, consentPublic: true },
+    where: { slug },
     include: { projects: true, user: { select: { email: true } } },
   });
-  return row ? toPublicProfile(row) : null;
+  if (!row) return null;
+  if (!row.consentPublic) {
+    const sessionUser = await getSessionUser();
+    if (!sessionUser || sessionUser.id !== row.userId) {
+      return null;
+    }
+  }
+  return toPublicProfile(row);
 }
 
 export async function generateMetadata({

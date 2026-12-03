@@ -117,6 +117,11 @@ export function DashboardClient({
         setErrorBanner(data.error || "Failed to save profile.");
       } else {
         setSlug(data.profile.slug);
+        window.dispatchEvent(
+          new CustomEvent("buildemics:consent-changed", {
+            detail: { slug: nextConsent ? data.profile.slug : null },
+          })
+        );
         setSaveBanner(
           nextConsent
             ? "Saved & published to the public Buildemics directory!"
@@ -327,6 +332,15 @@ export function DashboardClient({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
+            {consentPublic && (
+              <Link
+                href={`/students/${slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#5C1FD0] shadow-[inset_0_0_0_1.5px_#5C1FD0] hover:bg-[#F4F2FF] transition-colors"
+              >
+                View Public Profile
+                <ExternalLink className="w-3.5 h-3.5" />
+              </Link>
+            )}
             <button
               type="button"
               role="switch"

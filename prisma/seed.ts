@@ -376,7 +376,7 @@ export async function runSeed() {
       linkedin: "https://linkedin.com/in/ArmanAmreliya",
       website: "https://aicruiter.me",
     }),
-    consentPublic: false,
+    consentPublic: true,
     hideEmail: true,
   };
 
