@@ -327,13 +327,13 @@ export async function runSeed() {
     },
   });
 
-  // Create Demo Student account (starts with draft profile so user can test consent & AI upload)
+  // Create Demo Student account (Arman Amreliya — starts with draft profile so reviewer can test consent & AI upload)
   const demoUser = await prisma.user.upsert({
     where: { email: "demo@buildemics.com" },
-    update: {},
+    update: { name: "Arman Amreliya" },
     create: {
       email: "demo@buildemics.com",
-      name: "Kavya Rao",
+      name: "Arman Amreliya",
       passwordHash: hashPassword("student2026"),
       role: "student",
     },
@@ -343,22 +343,99 @@ export async function runSeed() {
     where: { userId: demoUser.id },
   });
 
+  const armanData = {
+    slug: "arman-amreliya",
+    name: "Arman Amreliya",
+    school: "LDCE Ahmedabad (GTU)",
+    grade: "B.E. CE (2023–27)",
+    location: "Ahmedabad, India",
+    headline:
+      "Software Engineer & Full-Stack AI Builder · Next.js, GraphQL, PostgreSQL & GenAI",
+    bio: "Computer Engineering undergraduate at LDCE Ahmedabad (CPI 8.34), Google Student Ambassador, and Project Lead Developer at Vyoma Learning Systems. Experienced in building real-time AI SaaS products, procurement ERPs, and scalable full-stack systems with Next.js, TypeScript, GraphQL, Prisma, and AWS.",
+    skills: JSON.stringify([
+      "TypeScript",
+      "JavaScript",
+      "Next.js",
+      "React.js",
+      "Python",
+      "Java",
+      "C++",
+      "Node.js",
+      "GraphQL",
+      "PostgreSQL",
+      "Prisma",
+      "Docker",
+    ]),
+    subjects: JSON.stringify([
+      "Computer Science",
+      "Artificial Intelligence",
+      "Full-Stack Engineering",
+    ]),
+    links: JSON.stringify({
+      github: "https://github.com/ArmanAmreliya",
+      linkedin: "https://linkedin.com/in/ArmanAmreliya",
+      website: "https://aicruiter.me",
+    }),
+    consentPublic: false,
+    hideEmail: true,
+  };
+
+  const armanProjects = [
+    {
+      title: "AIcruiter — Real-Time AI Recruitment Platform",
+      description:
+        "Built an AI-powered recruitment platform using Next.js and GraphQL with real-time WebSocket audio interviews and optimized PostgreSQL/Prisma connection handling.",
+      category: "Project",
+      url: "https://aicruiter.me",
+      tags: JSON.stringify(["Next.js", "GraphQL", "WebSockets", "PostgreSQL"]),
+      highlight: "Full-Stack Lead Engineer",
+    },
+    {
+      title: "Vendor Bridge — Role-Based Procurement ERP",
+      description:
+        "Built a role-based procurement ERP using React.js supporting 4+ core workflow stages from RFQ creation and quotations to invoice and payment auditing.",
+      category: "Project",
+      url: "https://github.com/ArmanAmreliya",
+      tags: JSON.stringify(["React.js", "ERP", "Procurement"]),
+      highlight: "4+ Core Workflow Stages",
+    },
+    {
+      title: "Vyoma Learning Systems — Production SaaS Features",
+      description:
+        "Delivered 3+ production SaaS features as Project Lead Developer, driving code reviews, API integration, performance optimization, and automated CI/CD workflows.",
+      category: "Project",
+      url: "",
+      tags: JSON.stringify(["SaaS", "CI/CD", "API Integration"]),
+      highlight: "Project Lead Developer (2025–26)",
+    },
+    {
+      title: "6DOF Robotic Arm & FinTech Hackathon Systems",
+      description:
+        "Secured SSIP engineering grants for 2 projects; FinTech Domain Winner at Craftathon, Vikas Saptah National Hackathon Finalist, and 1st Runner-Up at Lakshya 2.0 TechFest 2026.",
+      category: "Research",
+      url: "https://github.com/ArmanAmreliya",
+      tags: JSON.stringify(["Robotics", "FinTech", "SSIP Grant"]),
+      highlight: "Google Student Ambassador · SSIP Grant",
+    },
+  ];
+
   if (!existingDemoProfile) {
     await prisma.profile.create({
       data: {
         userId: demoUser.id,
-        slug: "kavya-rao",
-        name: "Kavya Rao",
-        school: "National Public School, HSR Layout",
-        grade: "Grade 11",
-        location: "Bengaluru, India",
-        headline: "Aspiring AI & Neuroscience Researcher",
-        bio: "Upload your resume or add projects below, then toggle consent to publish your card to the Buildemics directory.",
-        skills: JSON.stringify(["Python", "Data Analysis"]),
-        subjects: JSON.stringify(["Computer Science"]),
-        links: JSON.stringify({}),
-        consentPublic: false,
-        hideEmail: true,
+        ...armanData,
+        projects: { create: armanProjects },
+      },
+    });
+  } else {
+    await prisma.project.deleteMany({
+      where: { profileId: existingDemoProfile.id },
+    });
+    await prisma.profile.update({
+      where: { id: existingDemoProfile.id },
+      data: {
+        ...armanData,
+        projects: { create: armanProjects },
       },
     });
   }

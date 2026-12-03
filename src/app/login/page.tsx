@@ -122,7 +122,7 @@ export default function LoginPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Kavya Rao"
+                  placeholder="e.g. Arman Amreliya"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-card-sm bg-chalk text-[14.5px] focus:bg-white focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#5C1FD0,0_0_0_4px_#F4F2FF]"
                 />
               </div>

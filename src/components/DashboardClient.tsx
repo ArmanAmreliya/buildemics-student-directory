@@ -22,20 +22,19 @@ import {
 import type { FullProfileDTO, ProfileLinks, ProjectDTO, PublicProfileDTO } from "@/lib/types";
 import { ProfileCard } from "./ProfileCard";
 
-const SAMPLE_MESSY_RESUME = `KAVYA RAO
-Bengaluru, India | kavya.rao@student.org
-National Public School, HSR Layout - Grade 11 (Class of 2027)
-https://github.com/kavyarao-ai | https://linkedin.com/in/kavya-rao-stem
+const SAMPLE_MESSY_RESUME = `ARMAN AMRELIYA
+Software Engineer | Ahmedabad, India | armanamreliya33@gmail.com
+LDCE Ahmedabad - GTU(CE) 2023-27 (CPI 8.34)
+https://github.com/ArmanAmreliya | https://linkedin.com/in/ArmanAmreliya
 
-SUMMARY
-High school student passionate about machine learning, computational neuroscience, and climate resilience.
-
-PROJECTS & RESEARCH
-- NeuroSleep: Built a Python & PyTorch EEG sleep-stage classifier achieving 89% accuracy on PhysioNet data.
-- RainGuard Bengaluru: Developed a flood-risk prediction web app using Next.js, TypeScript, and satellite rainfall datasets (https://github.com/kavyarao-ai/rainguard).
+PROJECTS
+- AIcruiter | Full-Stack Lead Engineer | https://aicruiter.me
+  Built an AI-powered recruitment platform using Next.js, GraphQL, WebSockets, and Prisma/PostgreSQL.
+- Vendor Bridge | Software Engineer
+  Role-based procurement ERP using React.js supporting 4+ core workflow stages from RFQ to invoice auditing.
 
 SKILLS
-Python, PyTorch, TypeScript, Next.js, Pandas, Scikit-learn, Data Science, Figma`;
+TypeScript, JavaScript, Next.js, React.js, Python, Java, C++, Node.js, GraphQL, PostgreSQL, Docker, AWS, Generative AI`;
 
 const SUBJECT_SUGGESTIONS = [
   "Artificial Intelligence",
